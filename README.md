@@ -119,7 +119,7 @@ git config user.email "GitHubで使用するメールアドレス"
 
 GitHub Actions から Azure へのデプロイ時には OIDC 認証に Microsoft Entra ID を使いますが、これはアプリへのログイン機能ではありません。**ベースアプリにはセキュリティ演習用の意図的な欠陥があります。** 手順に従い CodeQL で検出・修正するまでは、アプリを Azure に公開しないでください。
 
-## アプリの起動
+## アプリの起動（事前の実施は不要）
 
 ハンズオンの第1章で作成・clone した自分のリポジトリのルートで、Windows PowerShell または macOS のターミナルから実行します。
 
