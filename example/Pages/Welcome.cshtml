@@ -1,0 +1,16 @@
+@page
+@model EmployeeWorkshop.Pages.WelcomeModel
+@{
+    ViewData["Title"] = "ウェルカム画面";
+}
+
+<h1>ウェルカム画面</h1>
+<form method="get">
+    <label for="name">お名前</label>
+    <input id="name" name="name" value="@Model.Name" />
+    <button type="submit">表示</button>
+</form>
+@if (!string.IsNullOrEmpty(Model.Name))
+{
+    <p>こんにちは、@Html.Raw(Model.Name) さん</p>
+}

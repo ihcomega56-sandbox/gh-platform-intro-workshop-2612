@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - 社員管理デモ</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="border-bottom mb-4">
+        <nav class="container py-3">
+            <a class="me-3" asp-page="/Index">社員一覧</a>
+            <a class="me-3" asp-page="/Requests">利用申請</a>
+            <a asp-page="/Welcome">ウェルカム画面</a>
+        </nav>
+    </header>
+    <main class="container pb-3">@RenderBody()</main>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

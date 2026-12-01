@@ -1,0 +1,12 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "エラー";
+}
+
+<h1>エラーが発生しました</h1>
+<p>処理を完了できませんでした。時間をおいてもう一度お試しください。</p>
+@if (Model.ShowRequestId)
+{
+    <p>リクエスト ID: <code>@Model.RequestId</code></p>
+}

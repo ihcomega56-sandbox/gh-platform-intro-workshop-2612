@@ -1,0 +1,17 @@
+@page
+@model EmployeeWorkshop.Pages.RequestsModel
+@{
+    ViewData["Title"] = "利用申請";
+}
+
+<h1>社内システム利用申請</h1>
+<p>申請一覧のサンプルです。新しい申請の作成はハンズオンで追加します。</p>
+<table class="table">
+    <thead><tr><th>社員番号</th><th>システム</th><th>状態</th></tr></thead>
+    <tbody>
+    @foreach (var request in Model.Requests)
+    {
+        <tr><td>@request.EmployeeId</td><td>@request.SystemName</td><td>@request.Status</td></tr>
+    }
+    </tbody>
+</table>
