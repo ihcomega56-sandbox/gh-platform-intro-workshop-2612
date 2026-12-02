@@ -2,7 +2,7 @@ targetScope = 'resourceGroup'
 
 @description('世界で一意な Web アプリ名（azurewebsites.net のサブドメイン）。')
 @minLength(2)
-@maxLength(60)
+@maxLength(55)
 param webAppName string
 
 @description('リージョン。既定はリソースグループと同じ。')
