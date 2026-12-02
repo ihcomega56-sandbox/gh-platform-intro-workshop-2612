@@ -1,31 +1,229 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+:root {
+  color-scheme: light;
+  --ink: #17243b;
+  --muted: #58677d;
+  --accent: #2459b3;
+  --border: #dce4ef;
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+  font-size: 16px;
 }
 
 body {
-  margin-bottom: 60px;
+  min-height: 100vh;
+  background: #f5f7fb;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+a {
+  color: var(--accent);
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #78a7f3;
+  outline-offset: 3px;
+}
+
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  min-height: 72px;
+}
+
+.site-brand {
+  flex-shrink: 0;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.site-brand span {
+  margin-left: .5rem;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.site-nav-links {
+  display: flex;
+  align-self: stretch;
+  gap: 1.5rem;
+}
+
+.site-nav-links a {
+  display: flex;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+  padding: 3px .25rem 0;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav-links a:hover,
+.site-nav-links a[aria-current="page"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+.site-main {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+h1 {
+  margin-bottom: .75rem;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 750;
+  letter-spacing: -.02em;
+}
+
+.page-description {
+  margin-bottom: 2rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.table-card,
+.detail-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(27, 47, 78, .05);
+}
+
+.table-card {
+  overflow-x: auto;
+}
+
+.table-card .table {
+  min-width: 430px;
+  margin: 0;
+  color: var(--ink);
+  vertical-align: middle;
+}
+
+.table-card .table > :not(caption) > * > * {
+  padding: 1.1rem 1.5rem;
+  border-bottom-color: #e9eef5;
+}
+
+.table-card thead th {
+  background: #f8fafd;
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.table-card tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table-card .stretched-link {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.table-card .stretched-link:hover {
+  text-decoration: underline;
+}
+
+.table-card tr:focus-within {
+  outline: 3px solid #78a7f3;
+  outline-offset: -3px;
+}
+
+.status-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: .3rem .7rem;
+  background: #eaf1ff;
+  color: #214e9a;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.detail-card {
+  max-width: 760px;
+  margin-bottom: 1.5rem;
+}
+
+.detail-card > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) 2fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid #e9eef5;
+}
+
+.detail-card > div:last-child {
+  border-bottom: 0;
+}
+
+.detail-card dt {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.detail-card dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.back-link {
+  display: inline-block;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+
+@media (max-width: 575px) {
+  .site-nav {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 1rem;
+  }
+
+  .site-brand {
+    width: 100%;
+  }
+
+  .site-nav-links {
+    min-height: 52px;
+  }
+
+  .site-main {
+    padding-top: 2rem;
+  }
+
+  .detail-card > div {
+    grid-template-columns: 1fr;
+    gap: .35rem;
+    padding: 1rem;
+  }
 }

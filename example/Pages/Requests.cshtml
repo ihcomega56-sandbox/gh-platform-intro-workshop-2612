@@ -5,13 +5,19 @@
 }
 
 <h1>社内システム利用申請</h1>
-<p>申請一覧のサンプルです。新しい申請の作成はハンズオンで追加します。</p>
-<table class="table">
+<p class="page-description">申請履歴の行を選択すると詳細を確認できます。新しい申請の作成はハンズオンで追加します。</p>
+<div class="table-card">
+<table class="table table-hover">
     <thead><tr><th>社員番号</th><th>システム</th><th>状態</th></tr></thead>
     <tbody>
     @foreach (var request in Model.Requests)
     {
-        <tr><td>@request.EmployeeId</td><td>@request.SystemName</td><td>@request.Status</td></tr>
+        <tr class="position-relative">
+            <td>@request.EmployeeId</td>
+            <td><a class="stretched-link" asp-page="/RequestDetail" asp-route-id="@request.Id">@request.SystemName</a></td>
+            <td><span class="status-badge">@request.Status</span></td>
+        </tr>
     }
     </tbody>
 </table>
+</div>

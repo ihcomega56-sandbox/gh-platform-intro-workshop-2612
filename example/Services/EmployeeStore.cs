@@ -1,7 +1,7 @@
 namespace EmployeeWorkshop.Services;
 
 public record Employee(int Id, string Name, string Department);
-public record AccessRequest(int EmployeeId, string SystemName, string Status);
+public record AccessRequest(int Id, int EmployeeId, string SystemName, string Status);
 
 public class EmployeeStore
 {
@@ -14,7 +14,7 @@ public class EmployeeStore
 
     private readonly AccessRequest[] requests =
     [
-        new(1, "経費精算", "申請済み")
+        new(1, 1, "経費精算", "申請済み")
     ];
 
     public IReadOnlyList<Employee> GetEmployees() => Array.AsReadOnly(employees);
