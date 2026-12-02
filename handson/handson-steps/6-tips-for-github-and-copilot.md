@@ -1,24 +1,33 @@
 # 6. GitHub と Copilot の Tips
 
-## リポジトリの指示を共有する
+## Copilot の設定を使い分ける
 
-`.github/copilot-instructions.md` を作り、Copilot に共有したい情報を記載できます。例:
+第2章では、全体に共通する指示を `.github/copilot-instructions.md`、特定の作業手順を `.github/skills/employee-feature-plan/SKILL.md` に記載しました。アプリの構成やコマンドが変わったら内容を更新します。
+
+さらに必要になったときは、次のファイルも利用できます。**このハンズオンで追加は必須ではありません。**
+
+| ファイル | 用途 |
+| --- | --- |
+| `.github/instructions/*.instructions.md` | 特定のパスだけに適用する指示。例えば Razor 画面に固有の規約を共通指示から分ける。 |
+| `.github/prompts/*.prompt.md` | チャットで明示的に呼び出す、繰り返し使う依頼文。レビューの観点を共有したい場合などに使う。 |
+| `.github/agents/*.agent.md` | ツールや役割を絞ったカスタムエージェント。役割分担が必要になった場合に検討する。 |
+
+例えば `.github/instructions/razor.instructions.md` に次を記載すると、対応する Razor ファイル向けの指示として利用できます。
 
 ```markdown
-# 社員管理デモ
+---
+applyTo: "**/*.cshtml"
+---
 
-- C#、ASP.NET Core Razor Pages、.NET 10 を使います。
-- データはメモリ内のみで、実在の社員情報は使用しません。
-- 変更後は `dotnet test EmployeeWorkshop.sln` を実行してください。
-- UI は日本語にしてください。
+- 利用者に表示する文言は日本語にします。
+- 入力値は Razor の通常の HTML エンコードで表示します。
 ```
 
-実際のアプリの構成やコマンドが変わったら指示も更新します。ファイル単位の指示、プロンプトファイル、`AGENTS.md`、カスタムエージェントやスキルも用途に応じて使えます。
+共通指示と重複・矛盾する設定は増やさず、使うエディターやエージェントが対応する形式か確認してください。`AGENTS.md` も対応するエージェント向けの指示に使えますが、同じ内容を複数ファイルにコピーする必要はありません。詳細は [VS Code のカスタマイズ](https://code.visualstudio.com/docs/agent-customization/overview) を参照してください。
 
 ## チーム開発を支える設定
 
-- **CODEOWNERS**: 特定のファイルのレビュアーを指定する。
-- **ルールセット**: main への直接 push や、レビュー・ステータスチェックの条件を設定する。利用できる設定はプランや権限に依存します。
+- **CODEOWNERS** と **ルールセット**: 第1・4章で設定した `main` 保護とコードオーナーのレビューを確認する。利用できる設定はプランや権限に依存します。
 - **PR / Issue テンプレート**: 背景、完了条件、確認手順などを共有する。
 - **Dependabot**: 依存関係や Actions の更新を確認する。アクションを更新するときは実際のリリース SHA を検証する。
 
