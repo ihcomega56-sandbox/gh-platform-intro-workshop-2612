@@ -10,7 +10,8 @@ C# / ASP.NET Core と GitHub Copilot を使い、社員管理アプリの土台�
 - Windows 10/11 または macOS、インターネット接続、ブラウザー
 - GitHub アカウントと GitHub Copilot の利用権限。Copilot coding agent、Copilot code review、GitHub Actions を利用できること
 - private リポジトリで実施する場合は、GitHub Code Security を有効にした Organization 所有リポジトリを作成できること。個人所有の private リポジトリでは code scanning を利用できません。公開リポジトリでも利用できますが、公開する場合は内容と権利を確認してください
-- デプロイ先の GitHub リポジトリで environment のデプロイ元ブランチ制限と `main` の保護を設定できるプラン・管理権限
+- secret scanning と push protection を利用できること。private の場合は GitHub Secret Protection のライセンスと有効化が必要です
+- GitHub リポジトリでルールセット、セキュリティ設定、environment のデプロイ元ブランチ制限を設定できるプラン・管理権限。各自の PR を承認できる別の参加者をレビュアーとして招待できること
 - Azure サブスクリプションと、リソースの作成・ロール割り当て・OIDC 認証設定に必要な権限。権限がない場合は管理者に相談してください
 
 Azure リソースや GitHub Actions の利用には料金が発生する場合があります。組織のポリシーと料金を事前に確認し、ハンズオン後に作成した Azure リソースを削除してください。
@@ -142,4 +143,4 @@ dotnet run --project example/EmployeeWorkshop.csproj
 
 ブラウザーで `http://localhost:5244` を開きます。ポートが使用中なら `dotnet run --project example/EmployeeWorkshop.csproj --no-launch-profile --urls http://localhost:5099` とし、`http://localhost:5099` を開いてください。停止は `Ctrl+C` です。
 
-初期状態では架空の社員・申請一覧とウェルカム画面を確認できます。社員登録・編集と新しい利用申請は演習で追加します。`global.json` は .NET 10 SDK の最新 feature band を選択します。
+初期状態では架空の社員・申請一覧とウェルカム画面を確認できます。社員登録・編集や利用申請の作成などは、チーム課題として選択できます。`global.json` は .NET 10 SDK の最新 feature band を選択します。

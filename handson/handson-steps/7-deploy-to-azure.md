@@ -20,7 +20,7 @@
 
 `production` environment を参照する workflow は、環境に制限がないと別ブランチからも Azure の認証を取得できます。workflow 内の `main` チェックだけでは防げません。次の設定を済ませてから Azure の認証を作成してください。
 
-1. リポジトリの管理者は **Settings → Rules → Rulesets** またはブランチ保護で `main` を保護し、直接 push を制限して PR とレビューを必須にします。`.github/workflows/` と `.github/scripts/` の変更もレビュー対象にし、保護ルールや environment の設定を変更できる管理者を限定します。
+1. リポジトリの管理者は、第1・3・4章で設定した **Settings → Rules → Rulesets** の `main` 保護、PR・レビューとチェックの必須化、CODEOWNERS を確認します。`.github/workflows/` と `.github/scripts/` の変更もレビュー対象にし、保護ルールや environment の設定を変更できる管理者を限定します。
 2. **Settings → Environments** に `production` を作成し、**Deployment branches and tags → Selected branches and tags** で `main` ブランチだけを許可します。`No restriction` や、保護ブランチ未設定の `Protected branches only` は使いません。
 3. プランや権限の制限でブランチ保護または environment のブランチ制限を設定できない場合は、管理者に依頼します。設定できるまでは Azure の認証を作成せず、デプロイを行いません。[利用条件](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments#deployment-branches-and-tags) も確認してください。
 
