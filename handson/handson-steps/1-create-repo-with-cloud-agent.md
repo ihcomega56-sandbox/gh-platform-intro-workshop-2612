@@ -3,7 +3,7 @@
 講師が案内するこの教材の GitHub リポジトリをテンプレートにして、各自のリポジトリを作成します。講師は事前に元リポジトリの **Settings → General → Template repository** を有効にしてください。
 
 1. GitHub にサインインし、教材リポジトリの **Use this template → Create a new repository** を選びます。表示されない場合は講師に確認します。
-2. 自分のアカウントまたは指定された Organization を選び、任意の名前で **Private** リポジトリを作成します。
+2. 講師から指定された、GitHub Code Security が有効な Organization を選び、任意の名前で **Private** リポジトリを作成します。個人アカウントの private リポジトリでは code scanning を利用できません。Organization が用意できない場合は、公開範囲と権利を確認したうえで、講師の指示に従い **Public** を使います。
 3. 作成したリポジトリの **Code → HTTPS** から URL をコピーし、VS Code のターミナルで clone します。Windows PowerShell / macOS 共通です。
 
    ```sh

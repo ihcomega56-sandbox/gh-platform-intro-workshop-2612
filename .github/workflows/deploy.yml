@@ -4,6 +4,10 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
@@ -11,7 +15,7 @@ jobs:
     environment: production
     permissions:
       contents: read
-      checks: read
+      actions: read
       security-events: read
       id-token: write
     steps:
@@ -19,24 +23,8 @@ jobs:
       - name: Confirm main and security analysis
         env:
           GH_TOKEN: ${{ github.token }}
-          REPOSITORY: ${{ github.repository }}
-          SHA: ${{ github.sha }}
         shell: bash
-        run: |
-          set -euo pipefail
-          main_sha="$(gh api "repos/$REPOSITORY/git/ref/heads/main" --jq .object.sha)"
-          test "$SHA" = "$main_sha"
-          if grep -Fq 'Html.Raw(Model.Name)' example/Pages/Welcome.cshtml; then
-            echo "演習用の欠陥を修正してからデプロイしてください。" >&2
-            exit 1
-          fi
-          runs="$(gh api "repos/$REPOSITORY/commits/$SHA/check-runs?check_name=CodeQL&status=completed")"
-          echo "$runs" | jq -e '([.check_runs[] | select(.name == "CodeQL")] | first | .conclusion) == "success"' >/dev/null
-          alerts="$(gh api --paginate "repos/$REPOSITORY/code-scanning/alerts?state=open&ref=refs%2Fheads%2Fmain&per_page=100" --jq '.[].number')"
-          if [ -n "$alerts" ]; then
-            echo "main に未解決の code scanning アラートがあります。" >&2
-            exit 1
-          fi
+        run: bash .github/scripts/check-deployment.sh
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 10.0.x
@@ -50,6 +38,14 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
       - name: Deploy package
         env:
+          GH_TOKEN: ${{ github.token }}
           RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
           WEBAPP_NAME: ${{ vars.AZURE_WEBAPP_NAME }}
-        run: az webapp deploy --resource-group "$RESOURCE_GROUP" --name "$WEBAPP_NAME" --src-path app.zip --type zip
+        run: |
+          set -euo pipefail
+          main_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          if [ "$GITHUB_SHA" != "$main_sha" ]; then
+            echo "main が更新されました。最新の main で再実行してください。" >&2
+            exit 1
+          fi
+          az webapp deploy --resource-group "$RESOURCE_GROUP" --name "$WEBAPP_NAME" --src-path app.zip --type zip
