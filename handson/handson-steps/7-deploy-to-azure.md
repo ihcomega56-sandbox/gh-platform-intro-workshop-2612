@@ -5,8 +5,16 @@
 ## Azure の準備
 
 1. [Azure portal](https://portal.azure.com/) にサインインし、利用するサブスクリプションを選びます。リソース作成とロール割り当て、Entra アプリ登録の権限がない場合は管理者に依頼します。
-2. ハンズオン専用のリソースグループを作ります。App Service を作成し、**コード**、**.NET 10**、**Linux** を選択します。世界で一意なアプリ名と利用可能なリージョンを選び、新しい App Service plan を作成します。価格、無料枠、リージョンの可用性を確認します。DB や追加サービスは不要です。
-3. Azure CLI で `az login` と `az account show` を実行し、正しいサブスクリプションを確認します。ランタイムの提供状況は `az webapp list-runtimes --os linux` でも確認できます。
+2. Azure CLI で `az login` と `az account show` を実行し、正しいサブスクリプションを確認します。ランタイムの提供状況は `az webapp list-runtimes --os linux` でも確認できます。
+3. [infra/main.bicepparam](../../infra/main.bicepparam) の `webAppName` を世界で一意な名前に変更します。SKU の既定は `B1` で、`F1`（無料枠）にも変更できます。価格と提供状況を確認してください。
+4. ハンズオン専用のリソースグループを日本のリージョンに作り、Bicep でデプロイします。Linux の App Service plan と .NET 10 の Web アプリが作成されます。DB や追加サービスは不要です。
+
+   ```bash
+   az group create --name <リソースグループ名> --location japaneast
+   az deployment group create --resource-group <リソースグループ名> --parameters infra/main.bicepparam
+   ```
+
+   `japaneast`（東日本）の代わりに `japanwest`（西日本）も指定できます。デプロイ前に `--what-if` を付けて変更内容を確認することもできます。
 
 ## GitHub Actions の OIDC 認証を設定する
 
