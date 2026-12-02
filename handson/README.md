@@ -2,7 +2,7 @@
 
 C# / ASP.NET Core Razor Pages の共通ベースアプリを使い、GitHub Copilot と GitHub の開発フローを体験します。最初のアプリには架空の社員・申請一覧とウェルカム画面があります。社員の登録・編集と新しいシステム利用申請は演習で追加します。
 
-まず [事前セットアップ](../README.md) を済ませてください。GitHub Copilot、GitHub Actions、private リポジトリの code scanning が使えるライセンスと権限、および Azure の利用権限が必要です。Git の基本は [こちら](../docs/intro-to-git.md) を参照できます。
+まず [事前セットアップ](../README.md) を済ませてください。private で実施する場合は GitHub Code Security を有効にした Organization 所有リポジトリが必要です。GitHub Copilot、GitHub Actions、デプロイ保護の設定権限、および Azure の利用権限も確認してください。Git の基本は [こちら](../docs/intro-to-git.md) を参照できます。
 
 **注意:** ベースアプリには演習用の意図的な欠陥があります。実在する社員情報や秘密情報は使わず、第3章の修正・確認が完了するまで Azure に公開しないでください。データはメモリ内のみで、再起動時に消えます。アプリに認証機能はありません。
 

@@ -4,7 +4,7 @@
 
 ## セットアップと実行
 
-1. リポジトリの **Settings → Code security** で GHAS / code scanning を有効にできることを確認します。利用できない場合はライセンスと権限を管理者に確認してください。
+1. リポジトリの **Settings → Code security** で code scanning を有効にできることを確認します。private の場合は GitHub Code Security が有効な Organization 所有リポジトリが必要です。利用できない場合はライセンスと権限を管理者に確認してください。
 2. CodeQL の default setup が有効なら、重複しないよう無効にし、同梱の advanced workflow を使用します。Actions の実行が許可されていることも確認します。
 3. **Actions → .NET CI** と **CodeQL analysis** を開き、`main` を選んでそれぞれ **Run workflow** を実行します。結果とログを確認します。
 4. CodeQL 完了後、**Security → Code scanning** でウェルカム画面のクロスサイトスクリプティング（XSS）のアラートを確認します。結果が表示されない場合は分析対象・ライセンス・workflow ログを講師と確認し、未検出のままデプロイしないでください。
@@ -16,7 +16,7 @@
 3. `dotnet test EmployeeWorkshop.sln` を実行し、修正の PR を作ります。CI と CodeQL が完了したら、変更をレビューしてマージします。
 4. `main` の CodeQL が完了した後、**Security → Code scanning** でアラートが解消したことを確認します。既存の `main` のアラートは、PR が新たに導入したアラートとは表示が異なる場合があります。PR だけでなく `main` の結果も確認してください。
 
-**修正・解消が確認できるまで Azure にデプロイしません。** ワークフローでは main の最新コミットの CodeQL 成功、未解決アラートの不在、演習用の未修正コードが残っていないことを確認します。
+**修正・解消が確認できるまで Azure にデプロイしません。** ワークフローでは、最新の `main` のコミットについて CodeQL workflow が成功し、対応する解析結果の処理が完了していること、未解決アラートと演習用の未修正コードがないことを確認します。
 
 ## 確認すること
 

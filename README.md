@@ -8,8 +8,9 @@ C# / ASP.NET Core と GitHub Copilot を使い、社員管理アプリの土台�
 ## 事前に用意するもの
 
 - Windows 10/11 または macOS、インターネット接続、ブラウザー
-- GitHub アカウントと GitHub Copilot の利用権限。private リポジトリ、Copilot coding agent、Copilot code review、GitHub Actions を利用できること
-- private リポジトリで GitHub Advanced Security（GHAS）の code scanning を使えるライセンスと権限
+- GitHub アカウントと GitHub Copilot の利用権限。Copilot coding agent、Copilot code review、GitHub Actions を利用できること
+- private リポジトリで実施する場合は、GitHub Code Security を有効にした Organization 所有リポジトリを作成できること。個人所有の private リポジトリでは code scanning を利用できません。公開リポジトリでも利用できますが、公開する場合は内容と権利を確認してください
+- デプロイ先の GitHub リポジトリで environment のデプロイ元ブランチ制限と `main` の保護を設定できるプラン・管理権限
 - Azure サブスクリプションと、リソースの作成・ロール割り当て・OIDC 認証設定に必要な権限。権限がない場合は管理者に相談してください
 
 Azure リソースや GitHub Actions の利用には料金が発生する場合があります。組織のポリシーと料金を事前に確認し、ハンズオン後に作成した Azure リソースを削除してください。
@@ -88,7 +89,16 @@ git config user.email "GitHubで使用するメールアドレス"
 
 <img src="docs/images/setup-github-email.png" alt="GitHub の Settings の Emails 画面で非公開用メールアドレスを確認する画面例" width="760">
 
-## 5. Azure CLI
+## 5. GitHub CLI と Azure CLI
+
+デプロイ時に GitHub リポジトリの識別子を確認するため、[GitHub CLI](https://cli.github.com/) をインストールします。VS Code のターミナルを開き直し、Windows PowerShell または macOS のターミナルで確認します。
+
+```sh
+gh --version
+gh auth login --web
+```
+
+GitHub.com を選び、表示される案内に従ってブラウザーでサインインします。トークンをチャットに貼り付ける必要はありません。
 
 ![Azure CLI のインストール、サインイン、サブスクリプション確認の流れの図](docs/images/setup-azure.svg)
 
