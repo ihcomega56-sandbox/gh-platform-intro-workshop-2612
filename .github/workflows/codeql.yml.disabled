@@ -1,10 +1,5 @@
 name: CodeQL analysis
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-  workflow_dispatch:
+# 第3章でトリガーを追加し、ファイル名の .disabled を外します。
 
 permissions:
   actions: read

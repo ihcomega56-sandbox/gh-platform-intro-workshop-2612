@@ -10,7 +10,7 @@ C# / ASP.NET Core Razor Pages の共通ベースアプリを使い、GitHub Copi
 
 1. [テンプレートからリポジトリを作り、アプリを起動する](handson-steps/1-create-repo-with-cloud-agent.md)
 2. [Copilot と PR で社員管理機能を追加する](handson-steps/2-add-feature-with-copilot.md)
-3. [GitHub Actions と GHAS でチェックし、欠陥を修正する](handson-steps/3-static-analysis-with-actions.md)
+3. [GitHub Actions を作成し、GHAS で欠陥を修正する](handson-steps/3-static-analysis-with-actions.md)
 4. [チームを組み、Issue を作る](handson-steps/4-team-setup-and-issues.md)
 5. [Issue を実装し、レビューする](handson-steps/5-implement-issue-and-review.md)
 6. [GitHub と Copilot の Tips](handson-steps/6-tips-for-github-and-copilot.md)
@@ -22,5 +22,5 @@ C# / ASP.NET Core Razor Pages の共通ベースアプリを使い、GitHub Copi
 
 - VS Code と Copilot の Ask / Plan / Agent を使い分け、変更とコマンドを確認する
 - ブランチ、Issue、PR、Copilot coding agent とレビューを使って機能を追加する
-- .NET のビルド・テストと CodeQL の分析結果を GitHub Actions で確認する
+- .NET のビルド・テスト用 workflow を作成し、CodeQL のトリガーを追加して分析結果を確認する
 - 演習用のセキュリティ欠陥を修正し、修正済みのアプリを OIDC で Azure にデプロイする
