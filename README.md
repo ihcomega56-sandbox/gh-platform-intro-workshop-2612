@@ -143,4 +143,4 @@ dotnet run --project example/EmployeeWorkshop.csproj
 
 ブラウザーで `http://localhost:5244` を開きます。ポートが使用中なら `dotnet run --project example/EmployeeWorkshop.csproj --no-launch-profile --urls http://localhost:5099` とし、`http://localhost:5099` を開いてください。停止は `Ctrl+C` です。
 
-初期状態では架空の社員・申請一覧とウェルカム画面を確認できます。社員登録・編集や利用申請の作成などは、チーム課題として選択できます。`global.json` は .NET 10 SDK の最新 feature band を選択します。
+初期状態では架空の社員・申請一覧、申請の詳細とウェルカム画面を確認できます。ウェルカム画面は演習では操作しません。社員登録・編集や利用申請の作成などは、チーム課題として選択できます。`global.json` は .NET 10 SDK の最新 feature band を選択します。

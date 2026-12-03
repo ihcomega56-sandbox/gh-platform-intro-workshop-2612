@@ -1,0 +1,17 @@
+@page "{id:int}"
+@model EmployeeWorkshop.Pages.RequestDetailModel
+@{
+    ViewData["Title"] = "利用申請の詳細";
+}
+
+<h1>利用申請の詳細</h1>
+<p class="page-description">申請内容と申請者の情報を確認できます。</p>
+<dl class="detail-card">
+    <div><dt>申請番号</dt><dd>@Model.RequestDetail.Id</dd></div>
+    <div><dt>社員番号</dt><dd>@Model.RequestDetail.EmployeeId</dd></div>
+    <div><dt>氏名</dt><dd>@(Model.Employee?.Name ?? "社員情報が見つかりません")</dd></div>
+    <div><dt>部署</dt><dd>@(Model.Employee?.Department ?? "社員情報が見つかりません")</dd></div>
+    <div><dt>システム</dt><dd>@Model.RequestDetail.SystemName</dd></div>
+    <div><dt>状態</dt><dd><span class="status-badge">@Model.RequestDetail.Status</span></dd></div>
+</dl>
+<a class="back-link" asp-page="/Requests">← 申請一覧に戻る</a>

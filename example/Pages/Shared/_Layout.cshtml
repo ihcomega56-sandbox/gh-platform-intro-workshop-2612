@@ -8,14 +8,17 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    <header class="border-bottom mb-4">
-        <nav class="container py-3">
-            <a class="me-3" asp-page="/Index">社員一覧</a>
-            <a class="me-3" asp-page="/Requests">利用申請</a>
-            <a asp-page="/Welcome">ウェルカム画面</a>
+    <header class="site-header">
+        <nav class="container site-nav" aria-label="メインナビゲーション">
+            <a class="site-brand" asp-page="/Index">社員管理<span>デモ</span></a>
+            <div class="site-nav-links">
+                <a asp-page="/Index" aria-current="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Index" ? "page" : null)">社員一覧</a>
+                <a asp-page="/Requests" aria-current="@(ViewContext.RouteData.Values["page"]?.ToString() is "/Requests" or "/RequestDetail" ? "page" : null)">利用申請</a>
+                <a asp-page="/Welcome" aria-current="@(ViewContext.RouteData.Values["page"]?.ToString() == "/Welcome" ? "page" : null)">ウェルカム画面</a>
+            </div>
         </nav>
     </header>
-    <main class="container pb-3">@RenderBody()</main>
+    <main class="container site-main">@RenderBody()</main>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
