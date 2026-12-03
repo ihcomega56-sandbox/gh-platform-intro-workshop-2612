@@ -22,6 +22,98 @@
 6. パス別指示やプロンプトファイルなどの追加設定と、テンプレート、Dependabot を紹介する。不要な設定の重複は避ける。
 7. Copilot に Bicep を確認・検証させ、Japan West (`japanwest`) の専用リソースグループへ適用する。人には Azure サインイン、サブスクリプション・一意なアプリ名・SKUと料金の決定、what-if の確認、適用承認が必要。B1 は課金対象、F1 は制限付き無料枠である。Bicep はインフラだけを作るため、GHAS のアラート解消と最新 `main` の CodeQL 成功後に、保護された GitHub Actions workflow でアプリを公開する。OIDC は workflow の Azure 認証であり、アプリのログイン機能ではない。作成したリソースは人が対象を確認して削除する。
 
+## 第7章: GitHub Actions の Azure 認証設定
+
+講師がドライランする際の手順。対象は **Actions を実行する参加者用リポジトリ**であり、教材配布元とは限らない。Azure 側の演習専用リソースグループと Web App は第7章の Bicep 手順で作成済みとする。GitHub と Azure の設定に必要な権限がなければ管理者に依頼する。
+
+`production` はこの教材の GitHub environment 名であり、本番 Azure 環境を意味しない。名前を変更する場合は workflow、GitHub environment、Entra の Subject を揃える。ここでは教材どおり `production` を使う。
+
+### 1. GitHub environment を作る
+
+1. 参加者用リポジトリの **Settings → Environments → New environment** で `production` を作成する。
+2. **Deployment branches and tags → Selected branches and tags** で `main` だけを許可する。`No restriction` は使わない。
+
+### 2. GitHub が発行する Subject を確認する
+
+Subject の形式はリポジトリや Organization の OIDC 設定によって異なる。以下の一時 workflow はトークンを表示せず `sub` だけを表示する。
+
+1. 参加者用リポジトリに `.github/workflows/check-oidc.yml` を作成する。保護された `main` には通常の PR・レビュー手順でマージする。
+
+   ```yaml
+   name: Check OIDC subject
+   on:
+     workflow_dispatch:
+
+   permissions: {}
+
+   jobs:
+     check:
+       runs-on: ubuntu-latest
+       environment: production
+       permissions:
+         id-token: write
+       steps:
+         - name: Show subject only
+           run: |
+             node <<'NODE'
+             const url = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+             url.searchParams.set('audience', 'api://AzureADTokenExchange');
+             fetch(url, {
+               headers: { Authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}` }
+             }).then(async response => {
+               if (!response.ok) throw new Error(`OIDC request failed: ${response.status}`);
+               const { value } = await response.json();
+               const payload = JSON.parse(Buffer.from(value.split('.')[1], 'base64url'));
+               console.log('sub:', payload.sub);
+             }).catch(error => {
+               console.error(error.message);
+               process.exitCode = 1;
+             });
+             NODE
+   ```
+
+2. **Actions → Check OIDC subject → Run workflow** で `main` を選び、ログの `sub` を控える。トークンや認証情報をログや Copilot に貼らない。
+3. 確認後、一時 workflow を通常の PR・レビュー手順で削除する。削除のマージで `main` が更新されるため、デプロイ前に最新 `main` で CodeQL を再実行し、解析結果の反映を確認する。
+
+この確認は対象のデプロイ workflow と同じリポジトリ・environment を使う。Organization が workflow 固有の値などを Subject に含めるカスタマイズをしている場合は、デプロイジョブ自体の `sub` を安全に確認し、そちらを設定する。
+
+### 3. Azure portal でアプリ登録とフェデレーション資格情報を作る
+
+1. **Microsoft Entra ID → アプリの登録 → 新規登録**で、例えば `workshop-github-deploy` という名前を付け、**この組織ディレクトリのみに含まれるアカウント**を選択して登録する。
+2. アプリの**概要**で **アプリケーション（クライアント）ID** と **ディレクトリ（テナント）ID** を控える。
+3. **証明書とシークレット → フェデレーション資格情報 → 資格情報の追加**で **Other issuer（その他の発行者）**を選ぶ。
+4. 次の値を入力して追加する。
+   - Issuer: `https://token.actions.githubusercontent.com`
+   - Subject: 手順 2 で確認した `sub`
+   - Audience: `api://AzureADTokenExchange`
+   - 名前: 例 `github-workshop-production`
+
+OIDC のためにクライアントシークレットやパスワードを作成する必要はない。
+
+### 4. Azure portal でデプロイ権限を割り当てる
+
+1. 演習専用リソースグループの **アクセス制御 (IAM) → 追加 → ロールの割り当ての追加**を開く。
+2. **Website Contributor** を選び、メンバーに手順 3 のアプリのサービスプリンシパルを指定して割り当てる。見つからない場合は、対象テナントにサービスプリンシパルが存在することとロール割り当て権限を確認する。
+3. リソースグループの概要にある **サブスクリプション ID** を控える。
+
+Website Contributor は Web App の変更も可能なため、演習専用リソースグループ以下に限定する。サブスクリプション全体や不要な管理権限を付与しない。
+
+### 5. GitHub に値を登録し、デプロイする
+
+参加者用リポジトリの **Settings → Environments → production** で、次の値を登録する。
+
+| 登録先 | 名前 | 値 |
+|---|---|---|
+| Environment secrets | `AZURE_CLIENT_ID` | アプリケーション（クライアント）ID |
+| Environment secrets | `AZURE_TENANT_ID` | ディレクトリ（テナント）ID |
+| Environment secrets | `AZURE_SUBSCRIPTION_ID` | サブスクリプション ID |
+| Environment variables | `AZURE_RESOURCE_GROUP` | 演習用リソースグループ名 |
+| Environment variables | `AZURE_WEBAPP_NAME` | 作成済み Web App 名 |
+
+**Actions → Deploy to Azure → Run workflow** で `main` を選んで実行する。最新 `main` の CodeQL 成功・解析結果の反映・未解決アラートなしなどの条件を満たさない場合は、ゲートを無効化せず原因を解消する。
+
+演習後は対象を確認して演習専用リソースグループを削除し、不要になった `production` environment と Entra アプリ登録も管理者と確認して削除する。
+
 ## よくある問題
 
 - **SDK が見つからない:** インストール後にターミナルを開き直す。`global.json` は .NET 10 SDK を要求する。
