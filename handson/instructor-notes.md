@@ -35,9 +35,9 @@
 
 ### 2. GitHub が発行する Subject を確認する
 
-Subject の形式はリポジトリや Organization の OIDC 設定によって異なる。以下の一時 workflow はトークンを表示せず `sub` だけを表示する。
+Subject の形式はリポジトリや Organization の OIDC 設定によって異なる。同梱の workflow はトークンを表示せず `sub` だけを表示する。
 
-1. 参加者用リポジトリに `.github/workflows/check-oidc.yml` を作成する。保護された `main` には通常の PR・レビュー手順でマージする。
+1. 参加者用リポジトリの `main` に `.github/workflows/check-oidc.yml` があることを確認する。古い教材に含まれていない場合は、以下を追加し、通常の PR・レビュー手順でマージする。
 
    ```yaml
    name: Check OIDC subject
@@ -73,7 +73,7 @@ Subject の形式はリポジトリや Organization の OIDC 設定によって�
    ```
 
 2. **Actions → Check OIDC subject → Run workflow** で `main` を選び、ログの `sub` を控える。トークンや認証情報をログや Copilot に貼らない。
-3. 確認後、一時 workflow を通常の PR・レビュー手順で削除する。削除のマージで `main` が更新されるため、デプロイ前に最新 `main` で CodeQL を再実行し、解析結果の反映を確認する。
+3. デプロイ前に最新 `main` の CodeQL 成功と解析結果の反映を確認する。
 
 この確認は対象のデプロイ workflow と同じリポジトリ・environment を使う。Organization が workflow 固有の値などを Subject に含めるカスタマイズをしている場合は、デプロイジョブ自体の `sub` を安全に確認し、そちらを設定する。
 

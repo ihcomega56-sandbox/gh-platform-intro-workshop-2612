@@ -1,0 +1,30 @@
+name: Check OIDC subject
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      id-token: write
+    steps:
+      - name: Show subject only
+        run: |
+          node <<'NODE'
+          const url = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+          url.searchParams.set('audience', 'api://AzureADTokenExchange');
+          fetch(url, {
+            headers: { Authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}` }
+          }).then(async response => {
+            if (!response.ok) throw new Error(`OIDC request failed: ${response.status}`);
+            const { value } = await response.json();
+            const payload = JSON.parse(Buffer.from(value.split('.')[1], 'base64url'));
+            console.log('sub:', payload.sub);
+          }).catch(error => {
+            console.error(error.message);
+            process.exitCode = 1;
+          });
+          NODE
