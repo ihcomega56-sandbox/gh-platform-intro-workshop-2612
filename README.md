@@ -5,12 +5,14 @@ C# / ASP.NET Core と GitHub Copilot を使い、社員管理アプリの土台�
 - [ハンズオン手順](handson/README.md)
 - [Git の基本的な考え方](docs/intro-to-git.md)
 
+教材を ZIP で入手したら、第1章の手順に従い、[participant-repo](participant-repo/) の中身を各自のリポジトリにコピーします。手順書は参加者のリポジトリには含めず、展開した教材または講師の案内から参照します。
+
 ## 事前に用意するもの
 
 - Windows 10/11 または macOS、インターネット接続、ブラウザー
 - GitHub アカウントと GitHub Copilot の利用権限。Copilot coding agent、Copilot code review、GitHub Actions を利用できること
-- private リポジトリで実施する場合は、GitHub Code Security を有効にした Organization 所有リポジトリを作成できること。個人所有の private リポジトリでは code scanning を利用できません。公開リポジトリでも利用できますが、公開する場合は内容と権利を確認してください
-- secret scanning と push protection を利用できること。private の場合は GitHub Secret Protection のライセンスと有効化が必要です
+- 教材の ZIP を入手でき、参加者側の Enterprise の Organization に Internal リポジトリを作成できること。Internal は同じ Enterprise 内のメンバーに広く見えるため、公開範囲と組織のポリシーを確認してください
+- Internal または Private リポジトリで GitHub Code Security と GitHub Secret Protection を利用できること。ライセンスやポリシーは管理者に確認してください
 - GitHub リポジトリでルールセット、セキュリティ設定、environment のデプロイ元ブランチ制限を設定できるプラン・管理権限。各自の PR を承認できる別の参加者をレビュアーとして招待できること
 - Azure サブスクリプションと、リソースの作成・ロール割り当て・OIDC 認証設定に必要な権限。権限がない場合は管理者に相談してください
 
@@ -132,7 +134,7 @@ GitHub Actions から Azure へのデプロイ時には OIDC 認証に Microsoft
 
 ## アプリの起動（事前の実施は不要）
 
-ハンズオンの第1章で作成・clone した自分のリポジトリのルートで、Windows PowerShell または macOS のターミナルから実行します。
+ハンズオンの第1章で作成・clone した自分のリポジトリのルートで、Windows PowerShell または macOS のターミナルから実行します。教材を直接使用する場合は、先に `participant-repo` フォルダーに移動します。
 
 ```sh
 dotnet restore EmployeeWorkshop.sln
