@@ -5,9 +5,9 @@
 - 元リポジトリで **Template repository** を有効にし、参加者がテンプレートを利用できることを確認する。private で実施する場合は GitHub Code Security と GitHub Secret Protection を利用できる Organization 所有リポジトリが必要。個人所有の private リポジトリでは code scanning を利用できない。
 - 参加者の Copilot coding agent / code review、Actions、code scanning、secret scanning・push protection、Organization ポリシーを確認する。ルールセット、`production` environment のブランチ制限、メンバー招待に必要なプラン・管理権限も確認する。Actions の利用量、Copilot の利用枠、Azure の料金にも注意する。
 - 第1章から各リポジトリに、PR 作成者以外で write 以上の権限を持つ参加者を招待する。自分の PR は自分で承認できないため、レビューできる人がいなければ講師・管理者が調整する。
-- Windows と macOS で [セットアップ](../README.md) とアプリの実行手順を確認する。Azure のサブスクリプション、App Service 作成、Entra アプリ登録とフェデレーション、ロール割り当てを許可する権限を事前に確認する。
+- Windows と macOS で [セットアップ](../README.md) とアプリの実行手順を確認する。参加者が Azure CLI でサインインし、対象サブスクリプションを選べること、演習用リソースグループと App Service を作成できる権限があることを確認する。GitHub Actions の OIDC 公開まで行う場合に限り、Entra アプリ登録・フェデレーション・Azure ロール割り当ての管理者権限も確認する。
 - 初期アプリの `Welcome.cshtml` には演習用の XSS がある。事前確認では第3章の手順で CodeQL のひな形を有効化し、参加者と同等の GitHub 環境でアラートが出ることを確認する。検出できない場合は未検証として扱い、原因を解消するまでデプロイしない。
-- 認証なし・メモリ内データのみのデモである。架空データを使い、セキュリティ修正をマージし CodeQL のアラート解消を確認してから Azure にデプロイする。公開後は実在の個人情報を入力しない。
+- 認証なし・メモリ内データのみのデモである。架空データを使い、セキュリティ修正をマージし CodeQL のアラート解消を確認してからアプリを公開する。公開後は実在の個人情報を入力しない。
 
 ## 各章のポイント
 
@@ -17,7 +17,7 @@
 4. チームリポジトリに全員を招待し、CODEOWNERS を PR で追加・マージしてからオーナー承認を必須化する。5課題から重複なく1人1つ選び、Plan モードで各自の要件・計画を整理して Issue に記載する。
 5. 選んだ Issue の少なくとも1つを Copilot coding agent に割り当て、残りは各自が Agent で実装する。PR、テスト、オーナーによるレビューと、重複ファイルのマージ順を確認する。
 6. パス別指示やプロンプトファイルなどの追加設定と、テンプレート、Dependabot を紹介する。不要な設定の重複は避ける。
-7. GHAS の未解決アラートがなく、最新の main で CodeQL が成功していることを確認して手動デプロイする。OIDC は GitHub Actions の Azure 認証であり、アプリのログイン機能ではない。作成したリソースを削除する。
+7. Copilot に Bicep を確認・検証させ、Japan West (`japanwest`) の専用リソースグループへ適用する。人には Azure サインイン、サブスクリプション・一意なアプリ名・SKUと料金の決定、what-if の確認、適用承認が必要。B1 は課金対象、F1 は制限付き無料枠である。Bicep はインフラだけを作るため、GHAS のアラート解消と最新 `main` の CodeQL 成功後に、保護された GitHub Actions workflow でアプリを公開する。OIDC は workflow の Azure 認証であり、アプリのログイン機能ではない。作成したリソースは人が対象を確認して削除する。
 
 ## よくある問題
 
@@ -27,3 +27,4 @@
 - **PR をマージできない:** 必須レビューを PR 作成者以外の write 権限を持つメンバーが承認したか、CODEOWNERS が base の `main` にあるか、必須チェックが実行され成功したかを確認する。ルールを bypass せず講師・管理者に相談する。
 - **OIDC が失敗する:** Entra アプリの issuer、audience、実際の subject（新規リポジトリは通常 `repo:<所有者>@<所有者ID>/<リポジトリ>@<リポジトリID>:environment:production`）、GitHub environment、ID 値、Azure のロール割り当てを確認する。
 - **デプロイがブロックされる:** 最新 `main` に対する CodeQL workflow の成功と対応する解析結果の処理完了、未解決アラート、演習用の未修正コードを確認する。解析結果の反映が遅れている場合は待って再実行する。回避せず修正する。
+- **Bicep の適用がクォータや Policy で失敗する:** Copilot にエラーの意味と不足権限・クォータを確認させる。リージョンや SKU を勝手に切り替えず、費用と代替案を講師・管理者と決めてから再検証する。

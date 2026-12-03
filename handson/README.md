@@ -24,4 +24,4 @@ C# / ASP.NET Core Razor Pages の共通ベースアプリを使い、GitHub Copi
 - ルールセットと secret scanning でリポジトリを保護し、Copilot の指示とスキルを共有する
 - ブランチ、Issue、PR、Copilot coding agent とレビューを使って機能を追加する
 - .NET のビルド・テスト用 workflow を作成し、CodeQL のトリガーを追加して分析結果を確認する
-- 演習用のセキュリティ欠陥を修正し、修正済みのアプリを OIDC で Azure にデプロイする
+- Copilot に Bicep の検証・what-if・適用を依頼して Japan West に App Service を作り、CodeQL 確認後に OIDC でアプリを公開する
