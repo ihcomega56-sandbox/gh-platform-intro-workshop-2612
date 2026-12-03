@@ -61,6 +61,7 @@ Bicep の適用だけではアプリのコードは公開されません。作�
 1. 第1・3・4章で設定した `main` の ruleset、レビュー・必須チェック、CODEOWNERS を確認します。`.github/workflows/` と `.github/scripts/` の変更もレビュー対象にし、設定変更できる管理者を限定してください。
 2. GitHub **Settings → Environments** で `production` を作成し、**Deployment branches and tags → Selected branches and tags** で `main` だけを許可します。`No restriction` は使いません。
 3. Organization の管理者が Entra ID に演習用アプリ登録と GitHub Actions 用の federated credential を作り、Azure リソースへの必要なロールを割り当てます。Issuer は `https://token.actions.githubusercontent.com`、Audience は `api://AzureADTokenExchange` です。Subject は GitHub が実際に発行する値を確認して設定します。Copilot に認証情報を貼らず、利用できる権限がなければ管理者に依頼してください。
+   Azure ロールは可能な範囲で演習専用のリソースグループに限定し、サブスクリプション全体や不要な管理権限を付与しないでください。
 4. `production` environment の **Secrets** に `AZURE_CLIENT_ID`、`AZURE_TENANT_ID`、`AZURE_SUBSCRIPTION_ID` を、**Variables** に `AZURE_RESOURCE_GROUP` と `AZURE_WEBAPP_NAME` を登録します。
 5. GitHub の **Actions → Deploy to Azure → Run workflow** で `main` を選んで実行します。CodeQL やデプロイ確認で失敗したら、ログの原因を Copilot と調べて修正し、ゲートを無効化せず再実行してください。
 
@@ -69,5 +70,6 @@ Bicep の適用だけではアプリのコードは公開されません。作�
 ## 確認と後片付け
 
 公開後、ブラウザーで Web App の HTTPS URL を開き、社員一覧と申請画面を確認します。実在の社員情報や秘密情報は入力しないでください。
+演習中は、可能な場合に App Service のアクセス制限やネットワーク制限、Azureのアクセスログを確認し、想定外の公開範囲やアクセスがないかを確認してください。
 
 演習後は、人が Azure portal で対象が**この演習専用のリソースグループ**であることを確認してから削除します。削除すると App Service と App Service plan も削除されます。別用途のリソースがあるグループは削除せず、削除後に課金対象が残っていないことを確認してください。`production` environment と演習用 Entra アプリ登録も不要になったら、管理者と確認して削除します。
