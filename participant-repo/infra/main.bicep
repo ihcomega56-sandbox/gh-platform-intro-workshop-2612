@@ -5,7 +5,7 @@ targetScope = 'resourceGroup'
 @maxLength(55)
 param webAppName string
 
-@description('リージョン。既定はリソースグループと同じ。')
+@description('リージョン。既定は事前に作成したデプロイ先リソースグループと同じ。')
 param location string = resourceGroup().location
 
 @description('App Service plan の SKU。')
