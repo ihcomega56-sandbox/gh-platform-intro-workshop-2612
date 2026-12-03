@@ -23,14 +23,8 @@
 ```sh
 az group create --name <RESOURCE_GROUP> --location japanwest
 az bicep build --file infra/main.bicep
-az deployment group validate \
-  --resource-group <RESOURCE_GROUP> \
-  --template-file infra/main.bicep \
-  --parameters infra/main.bicepparam
-az deployment group what-if \
-  --resource-group <RESOURCE_GROUP> \
-  --template-file infra/main.bicep \
-  --parameters infra/main.bicepparam
+az deployment group validate --resource-group <RESOURCE_GROUP> --template-file infra/main.bicep --parameters infra/main.bicepparam
+az deployment group what-if --resource-group <RESOURCE_GROUP> --template-file infra/main.bicep --parameters infra/main.bicepparam
 ```
 
 what-if に問題がなければ、Copilot に承認したうえで適用を依頼するか、次を実行します。
