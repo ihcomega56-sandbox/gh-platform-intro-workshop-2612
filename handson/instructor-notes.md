@@ -5,6 +5,7 @@
 - 最新の教材を配布元に反映し、参加者が ZIP を取得できることを確認する。アクセスできない場合は組織のポリシーに従って ZIP を配布する。ZIP には配布元に反映済みの内容だけが含まれる。
 - workflow のひな形は `participant-repo/.github` にあり、教材配布元の workflow としては実行されない。参加者のリポジトリでは `.github` がルートに置かれることを確認する。
 - 参加者側 Enterprise の Organization で Internal リポジトリの作成・初回 push と GitHub Code Security / GitHub Secret Protection を利用できることを確認する。Internal の公開範囲と、既定の ruleset や push 制限も事前に確認する。
+- Organization の MFA、組織外コラボレーターの制限、workflow・ルール・環境変更のレビュー、シークレット露出時の失効・ローテーション手順を事前に確認する。
 - 参加者の Copilot coding agent / code review、Actions、code scanning、secret scanning・push protection、Organization ポリシーを確認する。ルールセット、`production` environment のブランチ制限、メンバー招待に必要なプラン・管理権限も確認する。Actions の利用量、Copilot の利用枠、Azure の料金にも注意する。
 - 第1章から各リポジトリに、PR 作成者以外で write 以上の権限を持つ参加者を招待する。自分の PR は自分で承認できないため、レビューできる人がいなければ講師・管理者が調整する。
 - Windows と macOS で [セットアップ](../README.md) とアプリの実行手順を確認する。参加者が Azure CLI でサインインし、対象サブスクリプションを選べること、演習用リソースグループと App Service を作成できる権限があることを確認する。GitHub Actions の OIDC 公開まで行う場合に限り、Entra アプリ登録・フェデレーション・Azure ロール割り当ての管理者権限も確認する。

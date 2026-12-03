@@ -3,3 +3,5 @@
 .vs/
 .vscode/
 TestResults/
+/.azure/deployment-plan.md
+/.azure/validate-status.json

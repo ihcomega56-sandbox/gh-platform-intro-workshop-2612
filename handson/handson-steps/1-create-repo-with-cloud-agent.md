@@ -51,6 +51,7 @@ PR の作成者は自分の PR を承認できません。レビュアーを用�
 3. 次のルールを有効にします。
    - **Restrict deletions** と **Block force pushes**
    - **Require a pull request before merging**。その中の **Required approvals** を `1` にします
+   - PR に承認済みのコミットが含まれた場合でも、新しいコミットが追加されたら承認を無効にします。GitHubでは、バージョンによって **Dismiss stale pull request approvals when new commits are pushed** または類似の名称で表示される場合があります。
 4. 保存し、ルールセットが `main` に適用されていることを確認します。以後、変更は作業ブランチから PR を作り、別の参加者にレビュー・承認してもらいます。`main` への直接 push や force push は行いません。
 
 CI は第3章で作成するため、**Require status checks to pass** はまだ設定しません。CODEOWNERS とそのレビュー必須化はチームを組む第4章で行います。
