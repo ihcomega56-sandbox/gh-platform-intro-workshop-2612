@@ -2,7 +2,7 @@
 
 C# / ASP.NET Core Razor Pages の共通ベースアプリを使い、GitHub Copilot と GitHub の開発フローを体験します。最初のアプリには架空の社員・申請一覧、申請の詳細とウェルカム画面があります。ウェルカム画面は演習では操作しません。チームで社員登録や利用申請などの課題を選び、1人1つ実装します。
 
-まず [事前セットアップ](../README.md) を済ませてください。private で実施する場合は GitHub Code Security と GitHub Secret Protection を利用できる Organization 所有リポジトリが必要です。GitHub Copilot、GitHub Actions、ルールセット・セキュリティ・デプロイ保護の設定権限、および Azure の利用権限も確認してください。最初から別の参加者に PR をレビューしてもらいます。Git の基本は [こちら](../docs/intro-to-git.md) を参照できます。
+まず [事前セットアップ](../README.md) を済ませてください。参加者側の Enterprise にある Organization で Internal リポジトリを作成し、GitHub Code Security と GitHub Secret Protection を利用できることを確認します。GitHub Copilot、GitHub Actions、ルールセット・セキュリティ・デプロイ保護の設定権限、および Azure の利用権限も確認してください。最初から別の参加者に PR をレビューしてもらいます。Git の基本は [こちら](../docs/intro-to-git.md) を参照できます。
 
 **注意:** ベースアプリには演習用の意図的な欠陥があります。実在する社員情報や秘密情報は使わず、第3章の修正・確認が完了するまで Azure に公開しないでください。データはメモリ内のみで、再起動時に消えます。アプリに認証機能はありません。
 
@@ -24,4 +24,4 @@ C# / ASP.NET Core Razor Pages の共通ベースアプリを使い、GitHub Copi
 - ルールセットと secret scanning でリポジトリを保護し、Copilot の指示とスキルを共有する
 - ブランチ、Issue、PR、Copilot coding agent とレビューを使って機能を追加する
 - .NET のビルド・テスト用 workflow を作成し、CodeQL のトリガーを追加して分析結果を確認する
-- 演習用のセキュリティ欠陥を修正し、修正済みのアプリを OIDC で Azure にデプロイする
+- Copilot に Bicep の検証・what-if・適用を依頼して Japan West に App Service を作り、CodeQL 確認後に OIDC でアプリを公開する

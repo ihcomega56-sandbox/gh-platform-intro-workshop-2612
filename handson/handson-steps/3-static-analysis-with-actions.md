@@ -44,7 +44,7 @@
 
 ## CodeQL にトリガーを追加する
 
-1. リポジトリの **Settings → Code security** で code scanning を有効にできることを確認します。private の場合は GitHub Code Security が有効な Organization 所有リポジトリが必要です。利用できない場合はライセンスと権限を管理者に確認してください。
+1. リポジトリの **Settings → Code security** で code scanning を有効にできることを確認します。Internal リポジトリでは GitHub Code Security のライセンスと有効化が必要です。利用できない場合はライセンスと権限を管理者に確認してください。
 2. CodeQL の default setup が有効なら、重複しないよう無効にします。Actions の実行が許可されていることも確認します。
 3. `.github/workflows/codeql.yml.disabled` を開き、`name:` の下に次のトリガーを追加します。ひな形には分析の手順と必要な権限が設定されています。
 
